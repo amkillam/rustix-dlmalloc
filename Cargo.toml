@@ -1,7 +1,10 @@
 [package]
 name = "rustix-dlmalloc"
 version = "0.2.2"
-authors = ["Alex Crichton <alex@alexcrichton.com>", "Dan Gohman <dev@sunfishcode.online>"]
+authors = [
+  "Alex Crichton <alex@alexcrichton.com>",
+  "Dan Gohman <dev@sunfishcode.online>",
+]
 license = "MIT/Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/sunfishcode/rustix-dlmalloc"
@@ -25,16 +28,18 @@ features = ['global']
 doctest = false
 
 [target.'cfg(all(unix, not(target_arch = "wasm32")))'.dependencies]
-rustix = { version = "1.0.0", default-features = false, features = ["mm"] }
+rustix = { git = "https://github.com/amkillam/rustix", version = "*", default-features = false, features = [
+  "mm",
+] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-rustix-futex-sync = { version = "0.4.0", optional = true }
+rustix-futex-sync = { git = "https://github.com/amkillam/rustix-futex-sync", version = "*", optional = true }
 
 [dependencies]
 # For more information on these dependencies see rust-lang/rust's
 # `src/tools/rustc-std-workspace` folder
-core = { version = '1.0.0', optional = true, package = 'rustc-std-workspace-core' }
-compiler_builtins = { version = '0.1.0', optional = true }
+core = { version = '1.0.1', optional = true, package = 'rustc-std-workspace-core' }
+compiler_builtins = { version = '0.1.160', optional = true }
 cfg-if = "1.0"
 
 [target.'cfg(target_os = "windows")'.dependencies.windows-sys]
@@ -47,7 +52,7 @@ features = [
 ]
 
 [dev-dependencies]
-arbitrary = "1.3.2"
+arbitrary = "1.5.0"
 rand = { version = "0.9", features = ['small_rng'] }
 
 [profile.release]
