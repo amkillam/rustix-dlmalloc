@@ -20,7 +20,7 @@ impl System {
 }
 
 #[cfg(feature = "global")]
-static mut LOCK: RawMutex = RawMutex::INIT;
+static LOCK: RawMutex = RawMutex::INIT;
 
 unsafe impl Allocator for System {
     fn alloc(&self, size: usize) -> (*mut u8, usize, u32) {
